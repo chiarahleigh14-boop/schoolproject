@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding: 50px;
+        color: #fff;
+        overflow-x: hidden;
+
+        /* BACK TO COVER STYLE */
+        background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+        url('images/pic3.jpg');
+        background-size: cover;
+        background-position: center;
+    }
+
+    /* Floating Jordans */
+    .jordan {
+        position: fixed;
+        bottom: -50px;
+        width: 60px;
+        animation: floatUp 8s linear infinite;
+        opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+        100% { transform: translateY(-900px) rotate(360deg); opacity: 0; }
+    }
+
+    .container {
+        max-width: 600px;
+        margin: auto;
+        background: rgba(0,0,0,0.75);
+        backdrop-filter: blur(10px);
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    }
+
+    h2 { color: #ff4d6d; }
+
+    button {
+        padding: 10px 20px;
+        margin: 10px;
+        font-size: 18px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    #yesBtn { background-color: #ff4d6d; color: white; }
+    #noBtn { background-color: #aaa; position: relative; }
+
+    .hidden { display: none; }
+
+    img {
+        width: 100%;
+        border-radius: 15px;
+        margin-top: 15px;
+    }
+</style>
+</head>
+
+<body>
+
+<div id="jordans"></div>
+
+<div class="container" id="questionBox">
+    <h2>I know you thought this was a project, oopsie 😭</h2>
+    <p>but just press yes, don’t overthink it</p>
+    <button id="yesBtn" onclick="showLove()">Yes</button>
+    <button id="noBtn" onmouseover="moveNo()" onclick="growYes()">No</button>
+</div>
+
+<div class="container hidden" id="loveBox">
+    <h2>oh so you actually opened it</h2>
+
+    <p>
+        I know you’re probably thinking what the fuck is happening… but ever since you said you’ve been putting in the effort,
+        I figured it’s by time I do too so I decided to take it up a notch. You know smart girl perks.
+    </p>
+
+    <p>
+        You asked me what I love/like about you… and I didn’t answer properly then,
+        but it’s not something I could’ve just said in one sentence anyway.
+    </p>
+
+    <p>
+        I like how easy it is with you. Easy to be myself. Like… I don’t have to try too hard or be anything else.
+        It just feels natural.
+    </p>
+
+    <p>
+        Your eyes… yeah I notice them more than you think. And your smile agh hate to say it but it is beautiful.
+        It actually changes my mood every time, it’s kind of unfair.
+    </p>
+
+    <p>
+        I like the way you are about the things you care about… your family, your mindset, your drive.
+        You’re just you. No forcing it. That’s rare.
+    </p>
+
+    <p>
+        And also… just so you know you are going to land that job.
+        I don’t even have to say that just to be nice, I actually believe it. You’ve got it in you fr.
+    </p>
+
+    <p>
+        And I’m not saying any of this to force anything or make it deep… IT IS NOT THAT DEEP BRUH
+        I just thought you should actually know.
+    </p>
+
+    <p>
+        So yeah… that’s why I love you Tyrese. So scroll down and take a step down memory lane and also the fade you do not have rn.
+    </p>
+
+    <img src="images/pic1.jpg" alt="Us">
+    <img src="images/pic2.jpg" alt="Us">
+</div>
+
+<script>
+    let clickCount = 0;
+
+    function growYes() {
+        clickCount++;
+        let yesBtn = document.getElementById("yesBtn");
+        let noBtn = document.getElementById("noBtn");
+
+        let size = 18 + (clickCount * 10);
+        yesBtn.style.fontSize = size + "px";
+        yesBtn.style.padding = (10 + clickCount * 5) + "px";
+
+        if (clickCount >= 3) {
+            noBtn.style.display = "none";
+        }
+    }
+
+    function moveNo() {
+        let noBtn = document.getElementById("noBtn");
+        noBtn.style.position = "absolute";
+        noBtn.style.top = Math.random() * 200 + "px";
+        noBtn.style.left = Math.random() * 200 + "px";
+    }
+
+    function showLove() {
+        document.getElementById("questionBox").classList.add("hidden");
+        document.getElementById("loveBox").classList.remove("hidden");
+    }
+
+    /* Floating Jordans generator */
+    function createJordan() {
+        const img = document.createElement("img");
+        img.src = "images/jordan.png"; // add a jordan PNG in images folder
+        img.classList.add("jordan");
+        img.style.left = Math.random() * 100 + "vw";
+        img.style.width = (40 + Math.random() * 40) + "px";
+
+        document.body.appendChild(img);
+
+        setTimeout(() => {
+            img.remove();
+        }, 8000);
+    }
+
+    setInterval(createJordan, 800);
+</script>
+
+</body>
+</html>
